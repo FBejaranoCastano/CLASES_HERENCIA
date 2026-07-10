@@ -34,11 +34,19 @@ class BusDual extends Vehiculo {
 
 }
 
+class BusArticulado extends Vehiculo {
+    tarifa () {
+        return 3500;
+    }
+    
+}
+
 const flota = [
     new Vehiculo("ABC123", 4),
     new Alimentador("DEF456", 30),
     new BusDual("GHI789", 40, true),
-    new BusDual("JKL012", 40, false)
+    new BusDual("JKL012", 40, false),
+    new BusArticulado("MNO345", 60)
 ];
 
 for (const flotaElement of flota) {
