@@ -38,4 +38,48 @@ Si dentro de la clase `ComercioNequi` se utiliza `this.enviar(total)`, se estar�
 Esto produciría una **llamada recursiva infinita**, porque el método volvería a ejecutarse una y otra vez sin llegar nunca al método de la clase padre. Como consecuencia, el programa terminaría lanzando un error similar a:
 
 ```text
-RangeError: Maximum call stack size exceeded
+RangeError: ```Maximum call stack size exceeded
+```
+
+## Para pensar
+
+### ¿Quién decide qué tarifa se muestra si el `for` no pregunta el tipo del vehículo?
+
+El `for` no necesita preguntar el tipo de cada vehículo porque todos los objetos de la flota tienen el método `reporte()`. Dentro de este método se llama a `this.tarifa()`, y JavaScript ejecuta automáticamente la versión de `tarifa()` que corresponde a la clase del objeto.
+
+Por ejemplo:
+
+- Un objeto `Vehiculo` utiliza `tarifa()` y retorna **2950**.
+- Un objeto `Alimentador` sobrescribe `tarifa()` y retorna **0**.
+- Un objeto `BusDual` sobrescribe `tarifa()` y retorna **2500** o **3200**, según si es eléctrico o no.
+
+Este comportamiento se conoce como **polimorfismo**, ya que un mismo método (`reporte()`) obtiene resultados diferentes dependiendo del tipo de objeto que lo ejecuta, sin necesidad de realizar validaciones con `if` o `switch`.
+
+### Reto extra
+
+Si se agrega una nueva clase `BusArticulado` con una tarifa de **3500** y se incluye en el arreglo `flota`, **no es necesario modificar ninguna línea del `for`**.
+
+Solo se debe crear la nueva clase y agregar una instancia al arreglo:
+
+```javascript
+class BusArticulado extends Vehiculo {
+
+    tarifa() {
+        return 3500;
+    }
+}
+
+flota.push(new BusArticulado("JKL123", 50));
+```
+
+El ciclo continúa funcionando exactamente igual:
+
+```javascript
+for (const vehiculo of flota) {
+    console.log(vehiculo.reporte());
+}
+```
+
+### Conclusión
+
+No fue necesario cambiar **ninguna línea del `for`**. Esto demuestra una de las principales ventajas del polimorfismo: es posible agregar nuevos tipos de objetos sin modificar el código que los utiliza, ya que cada clase conoce su propio comportamiento y responde de forma adecuada cuando se invocan sus métodos.
